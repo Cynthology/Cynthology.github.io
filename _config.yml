@@ -13,7 +13,7 @@ plugins:
   - jekyll-relative-links
 relative_links:
   enabled: true
-exclude: [README.md, tools, LICENSE]
+exclude: [README.md, tools, LICENSE, stats]
 defaults:
   - scope: { path: "assets" }
     values: { sitemap: false }

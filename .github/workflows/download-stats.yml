@@ -1,0 +1,20 @@
+# Records Cynthology's release download counts once a day (stats/downloads.csv, summary in stats/README.md).
+name: Download stats
+on:
+  schedule: [{ cron: "43 23 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/download_stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet || { git commit -m "Download stats $(date -u +%F)"; git pull --rebase -q; git push; }
