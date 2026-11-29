@@ -1,0 +1,237 @@
+{
+ "en": {
+  "name": "English",
+  "guide": "User guide",
+  "base": "/guide/",
+  "pages": [
+   {
+    "page": "index",
+    "title": "Cynthology user guide"
+   },
+   {
+    "page": "getting-started",
+    "title": "Getting started"
+   },
+   {
+    "page": "files",
+    "title": "Your files everywhere"
+   },
+   {
+    "page": "apps",
+    "title": "Apps"
+   },
+   {
+    "page": "migrate",
+    "title": "Moving from a Synology"
+   },
+   {
+    "page": "backup",
+    "title": "Keeping your data safe"
+   },
+   {
+    "page": "drives",
+    "title": "When a drive fails"
+   },
+   {
+    "page": "updates",
+    "title": "Updates and going back"
+   },
+   {
+    "page": "security",
+    "title": "Security checklist"
+   },
+   {
+    "page": "troubleshooting",
+    "title": "Troubleshooting"
+   }
+  ]
+ },
+ "de": {
+  "name": "Deutsch",
+  "guide": "Benutzerhandbuch",
+  "base": "/guide/de/",
+  "pages": [
+   {
+    "page": "index",
+    "title": "Cynthology-Benutzerhandbuch"
+   },
+   {
+    "page": "getting-started",
+    "title": "Erste Schritte"
+   },
+   {
+    "page": "files",
+    "title": "Ihre Dateien überall"
+   },
+   {
+    "page": "apps",
+    "title": "Apps"
+   },
+   {
+    "page": "migrate",
+    "title": "Umzug von einer Synology"
+   },
+   {
+    "page": "backup",
+    "title": "Ihre Daten schützen"
+   },
+   {
+    "page": "drives",
+    "title": "Wenn ein Laufwerk ausfällt"
+   },
+   {
+    "page": "updates",
+    "title": "Updates und Zurückkehren"
+   },
+   {
+    "page": "security",
+    "title": "Sicherheits-Checkliste"
+   },
+   {
+    "page": "troubleshooting",
+    "title": "Fehlerbehebung"
+   }
+  ]
+ },
+ "fr": {
+  "name": "Français",
+  "guide": "Guide de l'utilisateur",
+  "base": "/guide/fr/",
+  "pages": [
+   {
+    "page": "index",
+    "title": "Guide de l'utilisateur Cynthology"
+   },
+   {
+    "page": "getting-started",
+    "title": "Premiers pas"
+   },
+   {
+    "page": "files",
+    "title": "Vos fichiers partout"
+   },
+   {
+    "page": "apps",
+    "title": "Applications"
+   },
+   {
+    "page": "migrate",
+    "title": "Migrer depuis un Synology"
+   },
+   {
+    "page": "backup",
+    "title": "Protéger vos données"
+   },
+   {
+    "page": "drives",
+    "title": "Quand un disque tombe en panne"
+   },
+   {
+    "page": "updates",
+    "title": "Mises à jour et retour en arrière"
+   },
+   {
+    "page": "security",
+    "title": "Liste de contrôle de sécurité"
+   },
+   {
+    "page": "troubleshooting",
+    "title": "Dépannage"
+   }
+  ]
+ },
+ "es": {
+  "name": "Español",
+  "guide": "Guía del usuario",
+  "base": "/guide/es/",
+  "pages": [
+   {
+    "page": "index",
+    "title": "Guía del usuario de Cynthology"
+   },
+   {
+    "page": "getting-started",
+    "title": "Primeros pasos"
+   },
+   {
+    "page": "files",
+    "title": "Sus archivos en todas partes"
+   },
+   {
+    "page": "apps",
+    "title": "Aplicaciones"
+   },
+   {
+    "page": "migrate",
+    "title": "Cambiar desde un Synology"
+   },
+   {
+    "page": "backup",
+    "title": "Mantener sus datos a salvo"
+   },
+   {
+    "page": "drives",
+    "title": "Cuando falla una unidad"
+   },
+   {
+    "page": "updates",
+    "title": "Actualizaciones y vuelta atrás"
+   },
+   {
+    "page": "security",
+    "title": "Lista de seguridad"
+   },
+   {
+    "page": "troubleshooting",
+    "title": "Solución de problemas"
+   }
+  ]
+ },
+ "nl": {
+  "name": "Nederlands",
+  "guide": "Gebruikershandleiding",
+  "base": "/guide/nl/",
+  "pages": [
+   {
+    "page": "index",
+    "title": "Cynthology-gebruikershandleiding"
+   },
+   {
+    "page": "getting-started",
+    "title": "Aan de slag"
+   },
+   {
+    "page": "files",
+    "title": "Uw bestanden overal"
+   },
+   {
+    "page": "apps",
+    "title": "Apps"
+   },
+   {
+    "page": "migrate",
+    "title": "Overstappen van een Synology"
+   },
+   {
+    "page": "backup",
+    "title": "Uw gegevens veilig houden"
+   },
+   {
+    "page": "drives",
+    "title": "Als een schijf uitvalt"
+   },
+   {
+    "page": "updates",
+    "title": "Updates en teruggaan"
+   },
+   {
+    "page": "security",
+    "title": "Beveiligingschecklist"
+   },
+   {
+    "page": "troubleshooting",
+    "title": "Problemen oplossen"
+   }
+  ]
+ }
+}

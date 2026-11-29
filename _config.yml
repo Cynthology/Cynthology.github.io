@@ -1,0 +1,21 @@
+title: Cynthology
+description: Free, open-source NAS operating system for your own hardware.
+url: https://cynthology.github.io
+baseurl: ""
+lang: en
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude: [README.md, tools, LICENSE]
+defaults:
+  - scope: { path: "assets" }
+    values: { sitemap: false }
+theme: null
+encoding: utf-8
