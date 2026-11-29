@@ -52,6 +52,7 @@ sitemap:
       "screenshot": "https://cynthology.github.io/assets/img/files-1600.webp",
       "inLanguage": ["en", "de", "fr", "es", "nl"],
       "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": ["SHR and RAID 0/1/5/6/10 storage pools", "Btrfs snapshots, also locked against deletion", "Encrypted, versioned backups (restic)", "SMB, NFS, WebDAV, SFTP, rsync, iSCSI, Time Machine", "File Station with sharing links and previews", "Office document editing (ONLYOFFICE)", "Photos, Calendar, Contacts, Universal Search", "Package Center: SynoCommunity packages and one-click container apps", "Container Manager and Virtual Machine Manager", "Encrypted shared folders", "Remote access with Tailscale, WireGuard VPN, DDNS, Let's Encrypt", "2-step sign-in, passkeys, firewall, Security Advisor", "Migration Assistant from Synology", "Signed updates with automatic rollback"],
       "publisher": { "@id": "https://cynthology.github.io/#org" }
@@ -75,7 +76,7 @@ sitemap:
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is Cynthology free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cynthology is free and open source, with no account, subscription or cloud service required. It is built only from open-source components on Debian 13." } },
+        { "@type": "Question", "name": "Is Cynthology free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cynthology is free and open source under the GPL-3.0 license, with no account, subscription or cloud service required. It is built only from open-source components on Debian 13." } },
         { "@type": "Question", "name": "What hardware does Cynthology need?", "acceptedAnswer": { "@type": "Answer", "text": "Any x86-64 (Intel or AMD) PC, server or virtual machine with 2 GB of RAM (4 GB recommended), a small boot disk and a wired network connection. Data drives are set up by Cynthology's Storage Manager." } },
         { "@type": "Question", "name": "Can I move from a Synology NAS?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Migration Assistant connects to your old NAS over SSH and copies users, groups, shared folders, permissions and data with rsync - no Synology software needed. Many SynoCommunity packages also install on Cynthology." } },
         { "@type": "Question", "name": "Is Cynthology affiliated with Synology?", "acceptedAnswer": { "@type": "Answer", "text": "No. Cynthology is an independent open-source project with its own code and artwork. It follows a familiar DSM-like workflow so it is easy to switch. Synology and DSM are trademarks of Synology Inc." } },
@@ -134,7 +135,7 @@ sitemap:
 <section class="hero">
   <div class="glow"></div>
   <div class="wrap">
-    <span class="pill"><span class="dot"></span><b>Version 1.5</b> · free &amp; open source</span>
+    <span class="pill"><span class="dot"></span><b>Version 1.5</b> · free &amp; open source (GPL-3.0)</span>
     <h1>Your own NAS,<br><span class="grad">on your own hardware.</span></h1>
     <p class="lead">Cynthology turns any x86-64 PC into a complete NAS with a desktop-style web interface. Storage pools, snapshots, encrypted backups, file sharing, photos, Office editing, apps and remote access, all open source on Debian 13. No cloud account, no lock-in.</p>
     <div class="cta">
@@ -370,7 +371,7 @@ sitemap:
       <h2>Questions, answered.</h2>
     </div>
     <div class="faq">
-      <details><summary>Is Cynthology really free?</summary><p>Yes. Cynthology is free and open source, with no account, subscription or cloud service required. It's built only from open-source components on Debian 13.</p></details>
+      <details><summary>Is Cynthology really free?</summary><p>Yes. Cynthology is free and open source under the GPL-3.0 license, with no account, subscription or cloud service required. It's built only from open-source components on Debian 13.</p></details>
       <details><summary>What hardware does it need?</summary><p>Any x86-64 (Intel or AMD) PC, server or virtual machine with 2 GB of RAM (4 GB recommended), a small boot disk and a wired network connection. Cynthology's Storage Manager sets up the data drives. It runs well on mini PCs, old desktops and Proxmox, VMware or Hyper-V.</p></details>
       <details><summary>Can I move from a Synology NAS?</summary><p>Yes. The Migration Assistant connects to your old NAS over SSH and copies users, groups, shared folders, permissions and data with rsync. No Synology software is needed. Many SynoCommunity packages also install on Cynthology. See <a href="/guide/migrate.html">Moving from a Synology</a>.</p></details>
       <details><summary>Is it affiliated with Synology?</summary><p>No. Cynthology is an independent open-source project with its own code and artwork. It follows a familiar DSM-like workflow so it's easy to switch. Synology and DSM are trademarks of Synology Inc.</p></details>
@@ -403,7 +404,7 @@ sitemap:
     </div>
     <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#tour">Tour</a></li><li><a href="#install">Install</a></li><li><a href="https://github.com/RusTus/cynthology/releases">Releases</a></li></ul></div>
     <div><h4>User guide</h4><ul><li><a href="/guide/">English</a></li><li><a href="/guide/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/guide/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/guide/es/" hreflang="es" lang="es">Español</a></li><li><a href="/guide/nl/" hreflang="nl" lang="nl">Nederlands</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/RusTus/cynthology">Source code</a></li><li><a href="https://github.com/RusTus/cynthology/issues">Report a problem</a></li><li><a href="https://github.com/Cynthology">GitHub organization</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/RusTus/cynthology">Source code</a></li><li><a href="https://github.com/RusTus/cynthology/issues">Report a problem</a></li><li><a href="https://github.com/Cynthology">GitHub organization</a></li><li><a href="https://github.com/RusTus/cynthology/blob/main/LICENSE">License: GPL-3.0</a></li></ul></div>
     <p class="legal">Cynthology is an independent project and is not affiliated with, endorsed by or sponsored by Synology Inc. Synology and DSM are trademarks of Synology Inc. Other names are trademarks of their owners.</p>
   </div>
 </footer>
