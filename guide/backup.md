@@ -49,6 +49,33 @@ A deletion is mirrored too - so it's not a backup.
 the computer once. It then backs up daily (only what changed) to the NAS. The computer can't delete or change its
 old backups, so ransomware on it can't take them along. Restore files from any version into a shared folder.
 
+## 4. Microsoft 365 Backup - your organisation's mail and OneDrive
+
+Backs up every user's **Exchange mail** and **OneDrive** from your Microsoft 365 tenant to a shared folder on the
+NAS, incrementally (only what changed since the last run), on a schedule (main menu > **Microsoft 365 Backup**,
+administrators).
+
+- **Connect once:** register an app in the Microsoft Entra admin center with the application permissions
+  `User.Read.All`, `Mail.Read`, `Files.Read.All`, `Calendars.Read`, `Contacts.Read` and `Sites.Read.All`, grant admin consent, create a client secret, and enter the tenant
+  ID, client ID and secret under Settings. The page walks through it; *Test connection* checks every permission.
+- **What you get:** `<shared folder>/Microsoft 365/<user>/Mail/<folder>/… .eml` (each message, readable by any mail app)
+  and `…/<user>/OneDrive/…` (the files as they are). Open them in File Station or over the network.
+- Choose a shared folder **only administrators can open** - the backups hold everyone's mail.
+- Items deleted in Microsoft 365 are kept unless you turn that off. For earlier versions, turn on snapshots for the
+  shared folder.
+- The client secret expires (Microsoft lets you choose up to two years): note the date and enter a new one in time.
+- Everything goes straight from Microsoft to your NAS; the secret is stored only on the NAS (and in your encrypted
+  configuration backups).
+- **Calendars, contacts, SharePoint** (on by default except SharePoint): add the application permissions
+  `Calendars.Read`, `Contacts.Read` and, for SharePoint, `Sites.Read.All`. Each calendar becomes
+  `…/<user>/Calendar/<calendar>.ics` and each contact folder `…/<user>/Contacts/<folder>.vcf` - import them into any
+  calendar or address book (a `.json` file next to each keeps every detail). Document libraries go to
+  `<shared folder>/Microsoft 365/SharePoint/<site>/<library>/`; limit them to some sites if you like.
+- **People's own backups:** under Settings > *People's own backups*, let each person open **My Microsoft 365 Backup**
+  (main menu) to browse and download their own mail, files, calendars and contacts - nobody else's, even though the
+  shared folder stays closed to them. You decide who is who: list `NAS user = Microsoft 365 address`, or match by user
+  name (the part of the address before the @). The email address people enter in their own profile is never used.
+
 ## The configuration backup
 
 **Control Panel > Update & Restore > Configuration backup**: a file with your settings - users, groups, shared
