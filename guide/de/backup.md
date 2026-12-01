@@ -80,6 +80,66 @@ freigegebenen Ordner auf dem NAS – inkrementell (nur, was sich seit dem letzte
   fest, wer wer ist: als Liste `NAS user = Microsoft 365 address` oder über den Benutzernamen (Teil der Adresse vor dem
   @). Die E-Mail-Adresse, die Benutzer in ihrem eigenen Profil eintragen, wird nie verwendet.
 
+## 5. VMware Backup – virtuelle Maschinen auf ESXi und vCenter
+
+Sichert VMs von VMware ESXi oder vCenter in einen freigegebenen Ordner auf dem NAS (Hauptmenü > **VMware Backup**,
+Administratoren). In den VMs und auf den Hosts wird nichts installiert.
+
+- **Verbinden:** Geben Sie die Adresse Ihres vCenter (oder eines einzelnen ESXi-Hosts) und ein Konto ein, das Snapshots
+  erstellen, Dateien auf Datenspeichern lesen und für Wiederherstellungen VMs anlegen darf. Das eigene Zertifikat von
+  ESXi ist selbstsigniert: Vergleichen Sie den angezeigten Fingerabdruck mit dem auf dem Host und bestätigen Sie ihn
+  einmal – danach wird nur genau dieses Zertifikat akzeptiert.
+- **So funktioniert es:** Jede VM erhält einen Snapshot (anwendungskonsistent über VMware Tools, wenn sie laufen), ihre
+  Festplatten werden über das Netzwerk gelesen, und der Snapshot wird wieder entfernt. Jede Sicherung ist eine
+  vollständige Kopie, aber Teile, die schon auf dem NAS liegen, werden nicht erneut gespeichert (leerer Platz gar
+  nicht) – nur Änderungen belegen Platz. Mit *Nur Geändertes lesen* (Changed Block Tracking von VMware) werden ab der
+  zweiten Sicherung nur die geänderten Teile der Festplatten gelesen; einmal im Monat wird alles gelesen. Legen Sie fest, wie viele Versionen pro VM bleiben; der tägliche Zeitplan
+  läuft zur gewählten Stunde.
+- **Sicherungsaufgaben:** Jede Aufgabe hat ihre VMs, Tage und Uhrzeit sowie ihre Aufbewahrungsregeln – die letzten N
+  Sicherungen plus je eine pro Tag, Woche und Monat, so lange Sie möchten (z. B. letzte 7, wöchentlich 4, monatlich 12).
+  Eine VM gehört zu einer Aufgabe. Unter Einstellungen legen Sie fest, wie viele VMs gleichzeitig gesichert werden.
+- **Prüfungen:** Jeden Sonntag liest das NAS jedes gesicherte Teil erneut und vergleicht seine Prüfsumme (*Sicherungen
+  prüfen* startet das sofort) und nennt die Versionen mit beschädigten oder fehlenden Teilen. *Starttest* startet die
+  neueste Sicherung jeder VM per Sofortwiederherstellung ohne Netzwerk, wartet, bis sie läuft (VMware Tools antworten),
+  behält ein Bildschirmfoto als Nachweis und entfernt sie wieder – auf Wunsch auch nach jedem Lauf einer Aufgabe.
+- **Wiederherstellen:** *Wiederherstellen* legt eine Version als **neue** VM neben dem Original auf einem Datenspeicher
+  ab, mit neuer Identität und neuen Netzwerkkarten-Adressen. Unter *Versionen* können Sie auch jede Datei
+  herunterladen – die `-flat.vmdk` einer Festplatte ist das rohe Festplatten-Image.
+  Sie kann auch **über die ursprüngliche VM** gehen (diese wird ausgeschaltet und umbenannt aufbewahrt, …-before-restore-
+  <Datum>; die wiederhergestellte VM erhält ihren Namen und ihre Identität) oder nur **eine Festplatte** betreffen, die
+  auf einen Datenspeicher zurückkommt und an eine VM Ihrer Wahl angehängt wird.
+- **Sofortwiederherstellung:** *Versionen > Sofortwiederherstellung* startet die VM in Sekunden direkt aus der
+  Sicherung: Das NAS stellt diese Version dem gewählten ESXi-Host per NFS als temporären Datenspeicher bereit (die
+  Sicherung selbst wird nicht verändert), und die VM wird dort registriert und gestartet – mit getrenntem Netzwerk,
+  sofern Sie nichts anderes wählen. Mit *Auf Datenspeicher verschieben* wechselt sie im laufenden Betrieb auf Ihren
+  eigenen Speicher (Storage vMotion, benötigt vCenter), *Beenden* entfernt sie. Ist die Firewall des NAS
+  eingeschaltet, erlauben Sie NFS für den Host.
+- **Einzelne Dateien:** *Versionen > Dateien durchsuchen* öffnet eine Festplatte der VM schreibgeschützt im Reiter
+  *Dateien* – Partitionen, LVM in der VM, ext2/3/4, XFS, NTFS, FAT und btrfs –, um Dateien oder ganze Ordner
+  herunterzuladen. Sie wird geschlossen, wenn Sie fertig sind, oder nach 30 Minuten ohne Nutzung.
+- Eigene Snapshots einer VM werden so gesichert, wie sie sind; eine Wiederherstellung führt sie zu einer Festplatte
+  zusammen, und Thin-Festplatten kommen als Thin zurück.
+- **Noch nicht:** vSAN- und vVols-Datenspeicher.
+- Wählen Sie einen freigegebenen Ordner, den **nur Administratoren öffnen können**: Die Sicherungen enthalten die
+  Festplatten der VMs.
+
+## 6. Proxmox Backup Server – für Proxmox-VE-Hosts
+
+Proxmox-VE-Hosts sichern ihre VMs und Container auf dem NAS (Hauptmenü > **Proxmox Backup Server**, Administratoren):
+inkrementell und dedupliziert, wiederhergestellt aus Proxmox (ganze VMs, einzelne Dateien oder live). Es ist der
+Open-Source-Proxmox-Backup-Server von Proxmox selbst, der in einem Container auf dem NAS läuft und aus dem Proxmox-
+Repository erstellt wird (sein Signaturschlüssel wird geprüft); die Sicherungen liegen in einem freigegebenen Ordner.
+
+- **Einrichten:** Einstellungen – wählen Sie einen freigegebenen Ordner, den nur Administratoren öffnen können, dann
+  *Einrichten* (einige Minuten).
+- **Proxmox VE verbinden:** *Token für einen Proxmox-VE-Host erstellen* zeigt, was unter Rechenzentrum > Storage >
+  Hinzufügen > Proxmox Backup Server einzugeben ist (Server, Benutzername, Passwort, Datenspeicher, Fingerabdruck).
+  Dann sichern Sie wie gewohnt aus Proxmox.
+- **Aufräumen:** Die Aufbewahrungsregeln dünnen alte Sicherungen täglich aus; die Speicherbereinigung gibt ihren
+  Platz frei; die Sicherungen werden wöchentlich geprüft.
+- Die eigene Weboberfläche von Proxmox Backup Server (Port 8007) ist für alles Weitere da – setzen Sie unter
+  Einstellungen ein Passwort für admin@pbs. Erlauben Sie Port 8007 in der Firewall, wenn sie eingeschaltet ist.
+
 ## Die Konfigurationssicherung
 
 **Systemsteuerung > Aktualisieren & Wiederherstellen > Konfigurationssicherung**: eine Datei mit Ihren Einstellungen - Benutzer, Gruppen, freigegebene

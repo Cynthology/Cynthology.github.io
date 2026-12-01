@@ -76,6 +76,59 @@ administrators).
   shared folder stays closed to them. You decide who is who: list `NAS user = Microsoft 365 address`, or match by user
   name (the part of the address before the @). The email address people enter in their own profile is never used.
 
+## 5. VMware Backup - virtual machines on ESXi and vCenter
+
+Backs up VMs from VMware ESXi or vCenter to a shared folder on the NAS (main menu > **VMware Backup**,
+administrators). Nothing is installed in the VMs or on the hosts.
+
+- **Connect:** enter the address of your vCenter (or a standalone ESXi host) and an account allowed to take snapshots,
+  read datastore files and, for restores, create VMs. ESXi's own certificate is self-signed: compare the fingerprint
+  shown with the one on the host and confirm it once - from then on only that certificate is accepted.
+- **How it works:** each VM gets a snapshot (application-consistent through VMware Tools when they run), its disks are
+  read over the network, and the snapshot is removed again. Every backup is a complete copy, but pieces already on the
+  NAS aren't stored again (and empty space not at all), so only changes take up room. With *Read only what changed*
+  (VMware's changed block tracking) only the changed parts of the disks are read from the second backup on; once a
+  month everything is read. Choose how many versions to keep
+  per VM; a daily schedule runs at the hour you pick.
+- **Backup jobs:** each job has its VMs, its days and time, and its keep rules - the last N backups plus one per day,
+  week and month for as long as you choose (e.g. last 7, weekly 4, monthly 12). A VM is in one job. Under Settings,
+  choose how many VMs are backed up at the same time.
+- **Checks:** every Sunday the NAS reads every backed-up piece again and compares its checksum (*Check backups* runs it
+  now), and names the VMs' versions with damaged or missing pieces. *Boot test* starts the newest backup of each VM with
+  Instant Recovery, network disconnected, waits until it's up (VMware Tools answer), keeps a screenshot as proof, and
+  removes it again - after every run of a job too, if you tick that in the job.
+- **Restore:** *Restore* puts a version back on a datastore as a **new** VM next to the original, with a new identity and
+  new network card addresses. Under *Versions* you can also download each file - a disk's `-flat.vmdk` is the raw
+  disk image.
+  It can also go **over the original VM** (which is powered off and kept, renamed …-before-restore-<date>; the restored
+  VM gets its name and identity), or just **one disk**, restored to a datastore and attached to a VM you choose.
+- **Instant recovery:** *Versions > Instant recovery* starts the VM straight from the backup in seconds: the NAS
+  shares that version with the chosen ESXi host over NFS as a temporary datastore (the backup itself isn't changed),
+  and the VM is registered and started there - network disconnected unless you choose otherwise. Then *Move to
+  datastore* moves it to your own storage while it keeps running (vMotion of its storage, needs vCenter), or *Stop*
+  removes it. If the NAS's firewall is on, allow NFS for the host.
+- **Single files:** *Versions > Browse files* opens one of the VM's disks read-only in the *Files* tab - partitions,
+  LVM inside the VM, ext2/3/4, XFS, NTFS, FAT and btrfs - to download files or whole folders. It closes when you're done
+  or after 30 minutes without use.
+- A VM's own snapshots are backed up as they are; a restore merges them into one disk, and thin disks come back thin.
+- **Not yet:** vSAN and vVols datastores.
+- Choose a shared folder **only administrators can open**: the backups hold the VMs' disks.
+
+## 6. Proxmox Backup Server - for Proxmox VE hosts
+
+Proxmox VE hosts back up their VMs and containers to the NAS (main menu > **Proxmox Backup Server**, administrators):
+incremental and deduplicated, restored from Proxmox (whole VMs, single files, or live). It's Proxmox's own
+open-source Proxmox Backup Server, running in a container on the NAS, built from Proxmox's repository (its signing key
+is checked); the backups are kept in a shared folder.
+
+- **Set up:** Settings - choose a shared folder only administrators can open, then *Set up* (a few minutes).
+- **Connect Proxmox VE:** *Make a token for a Proxmox VE host* shows what to enter under Datacenter > Storage > Add >
+  Proxmox Backup Server (server, username, password, datastore, fingerprint). Then back up from Proxmox as usual.
+- **Clean-up:** the keep rules prune old backups every day; garbage collection frees their space; the backups are
+  verified every week.
+- Proxmox Backup Server's own web interface (port 8007) is there for everything else - set a password for admin@pbs
+  under Settings. Allow port 8007 in the firewall if it's on.
+
 ## The configuration backup
 
 **Control Panel > Update & Restore > Configuration backup**: a file with your settings - users, groups, shared

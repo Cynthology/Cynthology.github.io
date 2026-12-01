@@ -78,6 +78,64 @@ naar een gedeelde map op de NAS – incrementeel (alleen wat sinds de vorige kee
   `NAS user = Microsoft 365 address`, of op gebruikersnaam (het deel van het adres vóór de @). Het e-mailadres dat
   mensen in hun eigen profiel invullen, wordt nooit gebruikt.
 
+## 5. VMware-back-up – virtuele machines op ESXi en vCenter
+
+Maakt back-ups van VM's op VMware ESXi of vCenter naar een gedeelde map op de NAS (hoofdmenu > **VMware-back-up**,
+beheerders). Er wordt niets geïnstalleerd in de VM's of op de hosts.
+
+- **Verbinden:** vul het adres van uw vCenter (of een losse ESXi-host) in en een account dat snapshots mag maken,
+  bestanden op datastores mag lezen en voor herstel VM's mag aanmaken. Het eigen certificaat van ESXi is
+  zelfondertekend: vergelijk de getoonde vingerafdruk met die op de host en bevestig hem één keer – daarna wordt alleen
+  dat certificaat geaccepteerd.
+- **Zo werkt het:** elke VM krijgt een snapshot (applicatieconsistent via VMware Tools als die draaien), de schijven
+  worden via het netwerk gelezen en de snapshot wordt weer verwijderd. Elke back-up is een volledige kopie, maar stukken
+  die al op de NAS staan, worden niet opnieuw opgeslagen (en lege ruimte helemaal niet), dus alleen wijzigingen nemen
+  ruimte in. Met *Alleen lezen wat veranderde* (changed block tracking van VMware) worden vanaf de tweede back-up
+  alleen de gewijzigde delen van de schijven gelezen; eens per maand wordt alles gelezen. Kies hoeveel versies per VM bewaard blijven; het dagelijkse schema draait op het gekozen uur.
+- **Back-uptaken:** elke taak heeft zijn VM's, dagen en tijd, en zijn bewaarregels – de laatste N back-ups plus één per
+  dag, week en maand zo lang u wilt (bijv. laatste 7, wekelijks 4, maandelijks 12). Een VM zit in één taak. Onder
+  Instellingen kiest u hoeveel VM's tegelijk een back-up krijgen.
+- **Controles:** elke zondag leest de NAS elk geback-upt stuk opnieuw en vergelijkt de controlesom (*Back-ups
+  controleren* doet het meteen) en noemt de versies met beschadigde of ontbrekende stukken. *Starttest* start de
+  nieuwste back-up van elke VM met direct herstel, zonder netwerk, wacht tot hij draait (VMware Tools antwoorden),
+  bewaart een schermafbeelding als bewijs en verwijdert hem weer – ook na elke run van een taak als u dat in de taak
+  aanvinkt.
+- **Herstellen:** *Herstellen* zet een versie op een datastore terug als **nieuwe** VM naast het origineel, met een
+  nieuwe identiteit en nieuwe netwerkkaartadressen. Onder *Versies* kunt u ook elk bestand downloaden – de
+  `-flat.vmdk` van een schijf is de ruwe schijfimage.
+  Het kan ook **over de oorspronkelijke VM** (die wordt uitgeschakeld en bewaard, hernoemd tot …-before-restore-<datum>;
+  de teruggezette VM krijgt zijn naam en identiteit), of alleen **één schijf**, teruggezet op een datastore en gekoppeld
+  aan een VM naar keuze.
+- **Direct herstel:** *Versies > Direct herstel* start de VM in seconden rechtstreeks vanuit de back-up: de NAS deelt die
+  versie via NFS als tijdelijke datastore met de gekozen ESXi-host (de back-up zelf wordt niet gewijzigd), en de VM
+  wordt daar geregistreerd en gestart – met losgekoppeld netwerk, tenzij u anders kiest. Daarna verplaatst *Naar
+  datastore verplaatsen* hem tijdens het draaien naar uw eigen opslag (Storage vMotion, vereist vCenter), of
+  verwijdert *Stoppen* hem. Staat de firewall van de NAS aan, sta dan NFS toe voor de host.
+- **Losse bestanden:** *Versies > Bestanden bekijken* opent een van de schijven van de VM alleen-lezen op het tabblad
+  *Bestanden* – partities, LVM in de VM, ext2/3/4, XFS, NTFS, FAT en btrfs – om bestanden of hele mappen te downloaden.
+  Hij sluit als u klaar bent of na 30 minuten zonder gebruik.
+- Eigen snapshots van een VM worden zoals ze zijn meegenomen; bij herstel worden ze samengevoegd tot één schijf, en
+  thin-schijven komen thin terug.
+- **Nog niet:** vSAN- en vVols-datastores.
+- Kies een gedeelde map die **alleen beheerders kunnen openen**: de back-ups bevatten de schijven van de VM's.
+
+## 6. Proxmox Backup Server – voor Proxmox VE-hosts
+
+Proxmox VE-hosts maken back-ups van hun VM's en containers naar de NAS (hoofdmenu > **Proxmox Backup Server**,
+beheerders): incrementeel en gededupliceerd, terug te zetten vanuit Proxmox (hele VM's, losse bestanden of live). Het
+is de opensource-Proxmox Backup Server van Proxmox zelf, die in een container op de NAS draait, gebouwd vanuit de
+Proxmox-repository (de ondertekeningssleutel wordt gecontroleerd); de back-ups staan in een gedeelde map.
+
+- **Instellen:** Instellingen – kies een gedeelde map die alleen beheerders kunnen openen, dan *Instellen* (een paar
+  minuten).
+- **Proxmox VE koppelen:** *Token maken voor een Proxmox VE-host* toont wat u invult onder Datacenter > Opslag >
+  Toevoegen > Proxmox Backup Server (server, gebruikersnaam, wachtwoord, datastore, vingerafdruk). Maak daarna zoals
+  gewoonlijk back-ups vanuit Proxmox.
+- **Opschonen:** de bewaarregels schonen oude back-ups elke dag op; garbage collection maakt hun ruimte vrij; de
+  back-ups worden elke week gecontroleerd.
+- De eigen webinterface van Proxmox Backup Server (poort 8007) is er voor de rest – stel onder Instellingen een
+  wachtwoord in voor admin@pbs. Sta poort 8007 toe in de firewall als die aan staat.
+
 ## De configuratieback-up
 
 **Configuratiescherm > Bijwerken en herstellen > Configuratieback-up**: een bestand met uw instellingen - gebruikers, groepen, gedeelde

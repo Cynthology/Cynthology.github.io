@@ -78,6 +78,63 @@ principal > **Copia de seguridad de Microsoft 365**, administradores).
   lista `NAS user = Microsoft 365 address` o por nombre de usuario (la parte de la dirección antes de la @). Nunca se usa
   la dirección de correo que cada uno escribe en su propio perfil.
 
+## 5. Copia de seguridad de VMware: máquinas virtuales en ESXi y vCenter
+
+Copia las VM de VMware ESXi o vCenter en una carpeta compartida del NAS (menú principal > **Copia de seguridad de
+VMware**, administradores). No se instala nada en las VM ni en los hosts.
+
+- **Conectar:** introduzca la dirección de su vCenter (o de un host ESXi independiente) y una cuenta que pueda crear
+  instantáneas, leer archivos de los almacenes de datos y, para restaurar, crear VM. El certificado propio de ESXi es
+  autofirmado: compare la huella que se muestra con la del host y confírmela una vez; desde entonces solo se acepta
+  ese certificado.
+- **Cómo funciona:** cada VM recibe una instantánea (coherente con las aplicaciones mediante VMware Tools si están en
+  marcha), sus discos se leen por la red y la instantánea se elimina de nuevo. Cada copia es completa, pero los
+  fragmentos que ya están en el NAS no se vuelven a guardar (y el espacio vacío, en absoluto), así que solo los cambios
+  ocupan sitio. Con *Leer solo lo que cambió* (seguimiento de bloques modificados de VMware), a partir de la segunda
+  copia solo se leen las partes modificadas de los discos; una vez al mes se lee todo. Elija cuántas versiones conservar por VM; la programación diaria se ejecuta a la hora elegida.
+- **Tareas de copia:** cada tarea tiene sus VM, sus días y hora, y sus reglas de conservación: las últimas N copias más
+  una por día, semana y mes durante el tiempo que elija (p. ej. últimas 7, semanales 4, mensuales 12). Una VM está en
+  una sola tarea. En Ajustes, elija cuántas VM se copian a la vez.
+- **Comprobaciones:** cada domingo el NAS vuelve a leer cada fragmento copiado y compara su suma de control (*Comprobar
+  las copias* lo hace ahora) y nombra las versiones con fragmentos dañados o que faltan. *Prueba de arranque* inicia la
+  copia más reciente de cada VM con recuperación instantánea, sin red, espera a que arranque (responden las VMware
+  Tools), guarda una captura como prueba y la elimina; también tras cada ejecución de una tarea si lo marca en ella.
+- **Restaurar:** *Restaurar* devuelve una versión a un almacén de datos como una VM **nueva** junto a la original, con una
+  identidad nueva y direcciones de tarjeta de red nuevas. En *Versiones* también puede descargar cada archivo: el
+  `-flat.vmdk` de un disco es la imagen de disco sin procesar.
+  También puede hacerse **sobre la VM original** (que se apaga y se conserva, renombrada …-before-restore-<fecha>; la VM
+  restaurada recibe su nombre e identidad), o de **un solo disco**, restaurado en un almacén de datos y añadido a la VM
+  que elija.
+- **Recuperación instantánea:** *Versiones > Recuperación instantánea* inicia la VM en segundos directamente desde la
+  copia: el NAS comparte esa versión con el host ESXi elegido por NFS como almacén de datos temporal (la copia no se
+  modifica), y la VM se registra e inicia allí, con la red desconectada salvo que elija lo contrario. Después, *Mover
+  a un almacén de datos* la lleva a su propio almacenamiento mientras sigue en marcha (Storage vMotion, requiere
+  vCenter), o *Detener* la elimina. Si el cortafuegos del NAS está activado, permita NFS para el host.
+- **Archivos sueltos:** *Versiones > Explorar archivos* abre uno de los discos de la VM de solo lectura en la pestaña
+  *Archivos* (particiones, LVM dentro de la VM, ext2/3/4, XFS, NTFS, FAT y btrfs) para descargar archivos o carpetas
+  enteras. Se cierra cuando termina o tras 30 minutos sin uso.
+- Las instantáneas propias de una VM se copian tal cual; al restaurar se fusionan en un solo disco, y los discos finos
+  vuelven finos.
+- **Todavía no:** almacenes vSAN y vVols.
+- Elija una carpeta compartida que **solo puedan abrir los administradores**: las copias contienen los discos de las VM.
+
+## 6. Proxmox Backup Server: para hosts Proxmox VE
+
+Los hosts Proxmox VE copian sus VM y contenedores en el NAS (menú principal > **Proxmox Backup Server**,
+administradores): de forma incremental y deduplicada, con restauración desde Proxmox (VM completas, archivos sueltos
+o en vivo). Es el software libre Proxmox Backup Server de Proxmox, que se ejecuta en un contenedor en el NAS creado
+desde el repositorio de Proxmox (se comprueba su clave de firma); las copias se guardan en una carpeta compartida.
+
+- **Configurar:** Ajustes: elija una carpeta compartida que solo puedan abrir los administradores y luego *Configurar*
+  (unos minutos).
+- **Conectar Proxmox VE:** *Crear un token para un host Proxmox VE* muestra qué introducir en Centro de datos >
+  Almacenamiento > Añadir > Proxmox Backup Server (servidor, usuario, contraseña, almacén de datos, huella). Después,
+  haga copias desde Proxmox como siempre.
+- **Limpieza:** las reglas de conservación podan las copias antiguas cada día; la recolección de basura libera su
+  espacio; las copias se verifican cada semana.
+- La interfaz web de Proxmox Backup Server (puerto 8007) sirve para todo lo demás: establezca una contraseña para
+  admin@pbs en Ajustes. Permita el puerto 8007 en el cortafuegos si está activado.
+
 ## La copia de la configuración
 
 **Panel de control > Actualizar y restaurar > Copia de la configuración**: un archivo con sus ajustes: usuarios, grupos, carpetas
