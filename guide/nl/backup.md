@@ -124,6 +124,16 @@ beheerders). Er wordt niets geïnstalleerd in de VM's of op de hosts.
   thin-schijven komen thin terug.
 - **Nog niet:** vSAN- en vVols-datastores.
 - Kies een gedeelde map die **alleen beheerders kunnen openen**: de back-ups bevatten de schijven van de VM's.
+- **Externe kopie:** *Overzicht > Externe kopie > Externe kopie instellen* maakt een back-uptaak (deel 2) met de map met
+  VMware-back-ups als bron: naar een USB-schijf, een andere NAS, een Backup Vault of S3-opslag – versleuteld met een
+  eigen wachtwoord, en na de eerste kopie worden alleen nieuwe stukken verzonden. Ze kan direct na elke VMware-back-up
+  draaien. Gaat deze NAS verloren, maak dan dezelfde taak op de nieuwe en haal met *Terughalen…* de versie van een VM
+  terug (alleen de ontbrekende stukken); die staat daarna zoals altijd in Back-ups en blijft minstens 14 dagen bewaard.
+- **Versleuteling:** *Instellingen > Versleuteling* versleutelt de VM-back-ups met een wachtwoord (AES-256-GCM, stukken
+  en manifesten; bestaande back-ups worden op de achtergrond versleuteld). Deze NAS bewaart de sleutel, zodat back-ups
+  vanzelf lopen; op een andere NAS – na een ramp, vanuit een externe kopie – opent het wachtwoord ze (*Ontgrendelen*).
+  Zonder het wachtwoord gaan ze nergens anders open: bewaar het buiten deze NAS. Ook de configuratieback-up bevat de
+  sleutel.
 
 ## 6. Proxmox Backup Server – voor Proxmox VE-hosts
 

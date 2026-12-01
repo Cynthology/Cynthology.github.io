@@ -123,6 +123,15 @@ VMware**, administradores). No se instala nada en las VM ni en los hosts.
   vuelven finos.
 - **Todavía no:** almacenes vSAN y vVols.
 - Elija una carpeta compartida que **solo puedan abrir los administradores**: las copias contienen los discos de las VM.
+- **Copia externa:** *Resumen > Copia externa > Configurar una copia externa* crea una tarea de copia (sección 2) cuyo
+  origen es la carpeta de copias de VMware: a una unidad USB, otro NAS, un Backup Vault o almacenamiento S3, cifrada con
+  su propia contraseña, y tras la primera copia solo se envían las piezas nuevas. Puede ejecutarse justo después de cada
+  copia de VMware. Si se pierde este NAS, cree la misma tarea en el nuevo y use *Recuperar…* para traer de vuelta la
+  versión de una VM (solo las piezas que faltan); después está en Copias como siempre y se guarda al menos 14 días.
+- **Cifrado:** *Ajustes > Cifrado* cifra las copias de VM con una contraseña (AES-256-GCM, piezas y manifiestos; las
+  copias existentes se cifran en segundo plano). Este NAS guarda la clave, así que las copias se hacen solas; en otro
+  NAS (tras un desastre, desde una copia externa) la contraseña las abre (*Desbloquear*). Sin ella no se pueden abrir en
+  ningún otro sitio: guárdela fuera de este NAS. La copia de la configuración también lleva la clave.
 
 ## 6. Proxmox Backup Server: para hosts Proxmox VE
 
