@@ -198,7 +198,7 @@ sitemap:
         <div class="ico"><svg><use href="#i-layers"/></svg></div>
         <h3>Virtual machine backup</h3>
         <p>Agentless backups of VMware ESXi and vCenter VMs - nothing to install in the VMs or on the hosts - and a built-in Proxmox Backup Server for Proxmox VE.</p>
-        <ul><li>Changed-block incrementals, deduplicated, jobs with daily/weekly/monthly keep rules</li><li>Instant Recovery: run a VM straight from its backup, then move it while it runs</li><li>Automatic boot tests with a screenshot as proof</li><li>Restore whole VMs, single disks or single files</li></ul>
+        <ul><li>Changed-block incrementals, deduplicated, jobs with daily/weekly/monthly keep rules</li><li>Instant Recovery: run a VM straight from its backup, then move it while it runs</li><li>Automatic boot tests with a screenshot as proof</li><li>Restore whole VMs, single disks or single files</li><li>Encrypted backups (AES-256-GCM), and an offsite copy to the cloud or another NAS you can bring back from</li></ul>
       </article>
       <article class="card reveal">
         <div class="ico"><svg><use href="#i-share"/></svg></div>
@@ -216,7 +216,7 @@ sitemap:
         <div class="ico"><svg><use href="#i-image"/></svg></div>
         <h3>Photos, calendar &amp; more</h3>
         <p>Built-in apps for everyday life, plus one-click installs for the best open-source ones.</p>
-        <ul><li>Photos timeline, albums, People (faces) and Places, all on the NAS</li><li>Calendar &amp; Contacts sync with iPhone, Android, Thunderbird</li><li>Mail Server on your own domain: webmail, shared calendars, ActiveSync for phones</li><li>Universal Search inside documents</li><li>Download Station, Surveillance for IP cameras</li></ul>
+        <ul><li>Photos timeline, albums, People (faces) and Places, all on the NAS</li><li>Calendar &amp; Contacts sync with iPhone, Android, Thunderbird</li><li>Mail Server on your own domain: webmail, shared calendars, ActiveSync for phones, a spam filter that learns from your Junk folder</li><li>Universal Search inside documents</li><li>Download Station, Surveillance for IP cameras</li></ul>
       </article>
       <article class="card reveal">
         <div class="ico"><svg><use href="#i-box"/></svg></div>
@@ -301,13 +301,14 @@ sitemap:
 
 <section id="migrate">
   <div class="wrap split rev">
-    <div class="media reveal"><img src="/assets/img/control-1600.webp" srcset="/assets/img/control-960.webp 960w, /assets/img/control-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" width="1600" height="1000" loading="lazy" alt="Control Panel listing shared folders with encryption and permission options"></div>
+    <div class="media reveal"><img src="/assets/img/control-1600.webp" srcset="/assets/img/control-960.webp 960w, /assets/img/control-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" width="1600" height="1000" loading="lazy" alt="Control Panel: file sharing, connectivity and system settings, laid out as on a Synology"></div>
     <div>
       <div class="eyebrow">Coming from a Synology?</div>
       <h2>Move over in an afternoon.</h2>
       <p class="sub" style="margin-bottom:0">Cynthology follows the workflow you already know, from Storage Manager and File Station to Control Panel and Package Center. The Migration Assistant brings everything across.</p>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg><span><b>Migration Assistant</b> copies users, groups, shared folders, permissions and data over SSH and rsync. No software is needed on the old NAS.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Moving the drives over?</b> Cynthology can import a Synology pool formatted with ext4: look at it read-only first, then take it over with its shared folders. (Synology's Btrfs volumes can't be read by standard Linux, so copy those with the Migration Assistant.)</span></li>
         <li><svg><use href="#i-check"/></svg><span><b>SynoCommunity packages</b> install as they are, including ones that need MariaDB 10, PHP or Web Station.</span></li>
         <li><svg><use href="#i-check"/></svg><span><b>Open-source alternatives</b> to Synology Photos, Drive and Office are one click away: Immich, Nextcloud, ONLYOFFICE.</span></li>
         <li><svg><use href="#i-check"/></svg><span><b>Your hardware, your rules.</b> Any PC, any drives, as many bays as you like.</span></li>
@@ -348,7 +349,7 @@ sitemap:
       <p class="sub">Install a minimal Debian 13, run one command, open your browser. A setup wizard does the rest.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3>Install Debian 13</h3><p>From the <a href="https://www.debian.org/distrib/netinst">netinst ISO</a>, onto the boot disk only. Tick just <em>SSH server</em> and <em>standard system utilities</em>, and leave the root password empty.</p></div>
+      <div class="step reveal"><h3>Install Debian 13</h3><p>From the <a href="https://www.debian.org/distrib/netinst">netinst ISO</a>, onto the boot disk only. Tick just <em>SSH server</em> and <em>standard system utilities</em>, and leave the root password empty. Or use the all-in-one ISO below, which installs Debian and Cynthology together.</p></div>
       <div class="step reveal"><h3>Run the installer</h3><p>Sign in on the console or over SSH and paste the command below. It downloads the latest signed release and sets everything up.</p></div>
       <div class="step reveal"><h3>Open the web interface</h3><p>Go to <code>https://&lt;box-ip&gt;:5001</code>, sign in with your Debian user, and follow the wizard: name, time zone, HTTPS and storage.</p></div>
     </div>
