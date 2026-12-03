@@ -123,6 +123,9 @@ en SOGo van Debian, hier ingesteld.
 
 - **Wachtwoorden:** iedereen meldt zich aan met de gebruikersnaam en het wachtwoord van de NAS – in de webmail en in
   mail-apps.
+- **Mijn mail** (hoofdmenu, voor iedereen met een mailbox): het eigen adres en aliassen, een webmailknop, de
+  instellingen voor mail-apps en een instellingsbestand dat mail, agenda's en contacten toevoegt aan een iPhone, iPad
+  of Mac. Afwezigheidsbericht, doorsturen en filters staan in de webmail onder *Voorkeuren > Mail*.
 - **Webmail, agenda's, contactpersonen:** `https://<NAS>/SOGo` (via Web Station). Telefoons: voeg een
   *Exchange*-account toe met de naam van de NAS. Agenda-/contacten-apps: `https://<NAS>/SOGo/dav/<user>/`.
 - **Mail-apps:** IMAP poort 993 (SSL), verzenden 587 (STARTTLS) of 465 (SSL), met de gebruikersnaam en het
@@ -130,6 +133,10 @@ en SOGo van Debian, hier ingesteld.
 - **Verzenden via poort 25 lukt niet?** Veel thuisverbindingen blokkeren die: stel onder Instellingen een relay in
   (de SMTP-server van uw provider of een dienst als SMTP2GO, Mailgun of Amazon SES).
 - **Aliassen** (bijv. `info@`) leveren af bij een of meer personen. Niemand kan versturen met het adres van een ander.
+- **Mail importeren** haalt mailboxen via IMAP over van een andere server (hostingprovider, Gmail of Microsoft 365
+  met een app-wachtwoord, een Synology met MailPlus): alle mappen, gelezen/gemarkeerd en datums. Opnieuw uitvoeren
+  haalt alleen nieuwe mail op - importeer eenmaal en nog eens vlak voor het omzetten van het MX-record. De andere
+  server heeft een geldig certificaat nodig; wachtwoorden worden alleen bewaard zolang de import loopt.
 - Mailboxen staan in `@mail` op het gekozen volume (geen gedeelde map); de snapshots ervan bevatten ze.
 - Domeinaccounts (Active Directory) kunnen IMAP en mail-apps gebruiken; de webmail is voorlopig voor lokale
   NAS-gebruikers.

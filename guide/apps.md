@@ -120,6 +120,9 @@ set up here.
 3. **Turn on**, then *Send a test message* to an address elsewhere: "DKIM: pass" and "SPF: pass" in its details
    mean it's set up right.
 
+- **My Mail** (main menu, for everyone with a mailbox): their address and aliases, a webmail button, the
+  settings for mail apps, and a set-up file that adds mail, calendars and contacts to an iPhone, iPad or Mac.
+  Out of office replies, forwarding and filters are in webmail under *Preferences > Mail*.
 - **Passwords:** everyone signs in with their NAS user name and password - in webmail and in mail apps.
 - **Webmail, calendars, contacts:** `https://<NAS>/SOGo` (Web Station serves it). Phones: add an *Exchange*
   account with the NAS's name. Calendar/contact apps: `https://<NAS>/SOGo/dav/<user>/`.
@@ -127,6 +130,10 @@ set up here.
 - **Can't send on port 25?** Many home connections block it: set a relay under Settings (your provider's SMTP
   server or a service like SMTP2GO, Mailgun or Amazon SES).
 - **Aliases** (e.g. `info@`) deliver to one or more people. Nobody can send as someone else's address.
+- **Import mail** brings mailboxes over from another server over IMAP (hosting provider, Gmail or Microsoft 365
+  with an app password, a Synology with MailPlus): all folders, read/flagged state and dates. Running it again only
+  brings new mail - import once, then again just before you switch the MX record. The other server needs a valid
+  certificate; passwords are kept only while the import runs.
 - Mailboxes are kept in `@mail` on the chosen volume (not a shared folder); its snapshots include them.
 - Domain accounts (Active Directory) can use IMAP and mail apps; webmail is for local NAS users for now.
 - **Spam & viruses:** Rspamd checks incoming mail. Likely spam goes to the person's *Junk* folder, certain spam is
