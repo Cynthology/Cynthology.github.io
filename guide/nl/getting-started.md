@@ -3,7 +3,7 @@ layout: "guide"
 lang: "nl"
 page_id: "getting-started"
 title: "Aan de slag"
-description: "Cynthology wordt geïnstalleerd bovenop een kale Debian 13: eerst Debian, dan één opdracht. De uitgebreide instructies, scherm voor scherm (ook voor…"
+description: "Cairnstone wordt geïnstalleerd bovenop een kale Debian 13: eerst Debian, dan één opdracht. De uitgebreide instructies, scherm voor scherm (ook voor…"
 ---
 <!-- generated from frontend/help by tools/sync_guide.py - edit it there -->
 
@@ -11,7 +11,7 @@ description: "Cynthology wordt geïnstalleerd bovenop een kale Debian 13: eerst 
 
 ## 1. Installeren
 
-Cynthology wordt geïnstalleerd bovenop een kale Debian 13: eerst Debian, dan één opdracht. De uitgebreide instructies,
+Cairnstone wordt geïnstalleerd bovenop een kale Debian 13: eerst Debian, dan één opdracht. De uitgebreide instructies,
 scherm voor scherm (ook voor VMware, Proxmox en VirtualBox), staan in
 [INSTALL.md](https://github.com/RusTus/cynthology/blob/main/INSTALL.md). In het kort:
 

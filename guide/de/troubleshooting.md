@@ -41,7 +41,7 @@ Verwenden Sie einen der Backup-Codes, die Sie beim Einschalten gespeichert haben
 **2-Schritt zurücksetzen** wählen (Systemsteuerung > Benutzer & Gruppen). Wenn Sie der einzige Administrator sind, an der Konsole
 des NAS:
 ```
-sudo python3 -c "import json,sys; p='/var/lib/cynthology/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
+sudo python3 -c "import json,sys; p='/var/lib/cairnstone/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
 ```
 
 ## Ein freigegebener Ordner ist "gesperrt"
@@ -52,7 +52,7 @@ Wiederherstellungsschlüssel. Wählen Sie dort *Beim Start des NAS automatisch e
 ## "Die Systemfestplatte ist voll"
 
 Die Bootfestplatte enthält Debian, die Einstellungen und Protokolle - und, bis Sie sie verschieben, die Images und Container von Docker.
-Wenn sie voll ist, funktionieren Datenbanken, der Virenschutz und Updates nicht mehr. Cynthology warnt bei 90% und räumt von selbst auf, was
+Wenn sie voll ist, funktionieren Datenbanken, der Virenschutz und Updates nicht mehr. Cairnstone warnt bei 90% und räumt von selbst auf, was
 gefahrlos entfernt werden kann (heruntergeladene Update-Dateien, alte Protokolle). Den meisten Platz belegt meist Docker:
 **Container-Manager > Einstellungen > Docker-Daten verschieben** kopiert Images, Container und ihre Daten auf einen Speicherpool (Container
 pausieren während des Kopierens und starten danach wieder).

@@ -29,14 +29,14 @@ Vóór elke update slaat de NAS een **herstelpunt** van het systeem op (niet van
 - **Automatisch**: als de webinterface na een update niet terugkomt, gaat de NAS uit zichzelf terug naar het herstelpunt
   en laat u dat weten.
 - **Met de hand**: Configuratiescherm > Bijwerken en herstellen > **Terug naar een eerdere versie**. Of, als u de webinterface
-  niet kunt bereiken, op de console van de NAS: `sudo /usr/lib/cynthology/rollback list`, daarna
-  `sudo /usr/lib/cynthology/rollback restore <point>`.
+  niet kunt bereiken, op de console van de NAS: `sudo /usr/lib/cairnstone/rollback list`, daarna
+  `sudo /usr/lib/cairnstone/rollback restore <point>`.
 
 De twee meest recente herstelpunten worden bewaard.
 
 ## Updatekanaal: stabiel of een ontwikkelbranch
 
-**Stabiele versies** zijn de standaard en aanbevolen: elke versie is ondertekend met de releasesleutel van Cynthology,
+**Stabiele versies** zijn de standaard en aanbevolen: elke versie is ondertekend met de releasesleutel van Cairnstone,
 en de handtekening wordt gecontroleerd voordat er iets wordt geïnstalleerd.
 
 Om te testen kan een beheerder in plaats daarvan een **ontwikkelbranch** van de repository RusTus/cynthology volgen
@@ -47,7 +47,7 @@ Om te testen kan een beheerder in plaats daarvan een **ontwikkelbranch** van de 
 - Op een branch worden updates herkend aan de **commit**: een nieuwe commit is een update, ook bij hetzelfde
   versienummer. De geïnstalleerde versie toont branch en commit (bijv. `1.6.0-dev.6a2b93a`).
 - Het gekozen kanaal blijft behouden bij updates, herstel en herstarts. Er wordt niets geïnstalleerd totdat u op
-  *Ontwikkelversie installeren* drukt (of `sudo cynthology update` uitvoert).
+  *Ontwikkelversie installeren* drukt (of `sudo cairnstone update` uitvoert).
 - Wisselen behoudt instellingen, pakketten, opslagpools en gegevens. Voor elke update wordt een herstelpunt opgeslagen,
   en een versie die niet start wordt vanzelf teruggedraaid, net als bij gewone versies.
 - Terug naar stabiel: kies *Stabiele versies* en druk op Bijwerken.
@@ -57,13 +57,13 @@ Om te testen kan een beheerder in plaats daarvan een **ontwikkelbranch** van de 
 Op de opdrachtregel:
 
 ```
-cynthology channel                      # what's installed, the channel, and whether there's an update
-cynthology channel branches             # the branches on GitHub
-sudo cynthology channel branch main     # follow a development branch
-sudo cynthology channel stable          # back to stable signed releases
-sudo cynthology update                  # install the newest build of the channel
+cairnstone channel                      # what's installed, the channel, and whether there's an update
+cairnstone channel branches             # the branches on GitHub
+sudo cairnstone channel branch main     # follow a development branch
+sudo cairnstone channel stable          # back to stable signed releases
+sudo cairnstone update                  # install the newest build of the channel
 ```
 
 Een branch die is gemaakt voordat er updatekanalen waren, toont de kanaalkeuze niet op zijn updatepagina. De
-opdrachten hierboven werken daar toch (ook `sudo cynthology-channel stable` en `sudo cynthology-channel update`), dus
+opdrachten hierboven werken daar toch (ook `sudo cairnstone-channel stable` en `sudo cairnstone-channel update`), dus
 de weg terug naar stabiel blijft altijd open.

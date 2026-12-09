@@ -41,7 +41,7 @@ Gebruik een van de back-upcodes die u hebt bewaard toen u het inschakelde. Ander
 **2-staps resetten** drukken (Configuratiescherm > Gebruikers en groepen). Als u de enige beheerder bent, op de console van de
 NAS:
 ```
-sudo python3 -c "import json,sys; p='/var/lib/cynthology/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
+sudo python3 -c "import json,sys; p='/var/lib/cairnstone/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
 ```
 
 ## Een gedeelde map is "locked"
@@ -52,7 +52,7 @@ herstelsleutel. Kies daar *Automatisch ontgrendelen bij het starten van de NAS* 
 ## "De systeemschijf is vol"
 
 De opstartschijf bevat Debian, de instellingen en logboeken - en, tot u ze verplaatst, de images en containers van Docker.
-Als hij volloopt, werken databases, de antivirus en updates niet meer. Cynthology waarschuwt bij 90% en ruimt uit zichzelf op wat
+Als hij volloopt, werken databases, de antivirus en updates niet meer. Cairnstone waarschuwt bij 90% en ruimt uit zichzelf op wat
 veilig kan (gedownloade updatebestanden, oude logboeken). Meestal neemt Docker de meeste ruimte in: **Containerbeheer
 > Instellingen > Docker-gegevens verplaatsen** kopieert images, containers en hun gegevens naar een opslagpool (containers
 pauzeren tijdens het kopiëren en starten daarna weer).

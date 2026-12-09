@@ -41,7 +41,7 @@ Use one of the backup codes you saved when you turned it on. Otherwise another a
 **Reset 2-step** for your account (Control Panel > Users & Groups). If you're the only administrator, at the NAS's
 console:
 ```
-sudo python3 -c "import json,sys; p='/var/lib/cynthology/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
+sudo python3 -c "import json,sys; p='/var/lib/cairnstone/2fa.json'; d=json.load(open(p)); d.pop(sys.argv[1], None); json.dump(d, open(p,'w'))" <your-user>
 ```
 
 ## A shared folder is "locked"
@@ -52,7 +52,7 @@ recovery key. Choose *unlock at start-up* there if the NAS is in a safe place.
 ## "The system disk is full"
 
 The boot disk holds Debian, the settings and logs - and, until you move them, Docker's images and containers.
-When it runs full, databases, the antivirus and updates stop working. Cynthology warns at 90% and clears what is
+When it runs full, databases, the antivirus and updates stop working. Cairnstone warns at 90% and clears what is
 safe to clear by itself (downloaded update files, old logs). Most of the space is usually Docker: **Container
 Manager > Settings > Move Docker data** copies images, containers and their data to a storage pool (containers
 pause while it copies, then start again).
