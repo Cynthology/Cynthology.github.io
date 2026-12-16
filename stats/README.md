@@ -1,9 +1,9 @@
 # Cynthology downloads
 
-Updated daily from GitHub's release download counts (all data: [downloads.csv](downloads.csv)). Last update: 2026-12-15.
+Updated daily from GitHub's release download counts (all data: [downloads.csv](downloads.csv)). Last update: 2026-12-16.
 
-- **Latest release:** v1.21.112 - installer downloaded 3 times
-- **All releases:** installer 845 · ISO 268 · 227 releases
+- **Latest release:** v1.21.115 - installer downloaded 2 times
+- **All releases:** installer 862 · ISO 271 · 230 releases
 - **GitHub:** 0 stars · 0 forks
 
 Counts include new installs, updates (the NAS updater downloads the installer) and the release tests, which
@@ -11,6 +11,7 @@ install the previous release. Watch the change per day rather than the totals.
 
 | Date | Installer (total) | ISO (total) | New installer downloads | New ISO downloads | Stars |
 |---|---:|---:|---:|---:|---:|
+| 2026-12-16 | 862 | 271 | 17 | 3 | 0 |
 | 2026-12-15 | 845 | 268 | 33 | 9 | 0 |
 | 2026-12-14 | 812 | 259 | 42 | 11 | 0 |
 | 2026-12-13 | 770 | 248 | 2 | 0 | 0 |
